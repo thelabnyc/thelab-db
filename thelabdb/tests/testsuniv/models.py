@@ -46,29 +46,31 @@ class EncryptedNullable(models.Model):
     value = thelabdb.fields.EncryptedIntegerField(null=True)
 
 
-_ST_contra = TypeVar("_ST_contra", contravariant=True)
-_GT_co = TypeVar("_GT_co", covariant=True)
-
 StoreID = NewType("StoreID", int)
 Rating = NewType("Rating", int)
 ProductQty = NewType("ProductQty", int)
 
+_StoreIDSet_contra = TypeVar(
+    "_StoreIDSet_contra", contravariant=True, default=StoreID | None
+)
+_StoreIDGet_co = TypeVar("_StoreIDGet_co", covariant=True, default=StoreID)
+_RatingSet_contra = TypeVar("_RatingSet_contra", contravariant=True, default=Rating)
+_RatingGet_co = TypeVar("_RatingGet_co", covariant=True, default=Rating)
+_ProductQtySet_contra = TypeVar(
+    "_ProductQtySet_contra", contravariant=True, default=ProductQty
+)
+_ProductQtyGet_co = TypeVar("_ProductQtyGet_co", covariant=True, default=ProductQty)
 
-class StoreIDAutoField(models.AutoField[_ST_contra, _GT_co]):
-    _pyi_private_set_type: StoreID
-    _pyi_private_get_type: StoreID
+
+class StoreIDAutoField(models.AutoField[_StoreIDSet_contra, _StoreIDGet_co]):
     _pyi_lookup_exact_type: StoreID
 
 
-class RatingField(models.SmallIntegerField[_ST_contra, _GT_co]):
-    _pyi_private_set_type: Rating
-    _pyi_private_get_type: Rating
+class RatingField(models.SmallIntegerField[_RatingSet_contra, _RatingGet_co]):
     _pyi_lookup_exact_type: Rating
 
 
-class ProductQtyField(models.IntegerField[_ST_contra, _GT_co]):
-    _pyi_private_set_type: ProductQty
-    _pyi_private_get_type: ProductQty
+class ProductQtyField(models.IntegerField[_ProductQtySet_contra, _ProductQtyGet_co]):
     _pyi_lookup_exact_type: ProductQty
 
 
