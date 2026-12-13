@@ -30,7 +30,7 @@ Documentation = "https://thelabnyc.gitlab.io/thelab-db"
 
 [dependency-groups]
 dev = [
-    "ruff (>=0.17.6)",
+    "ruff (>=0.17.7)",
     "coverage (==7.18.0)",
     "tox (>=4.68.3)",
     "psycopg[binary] (==3.3.10)",
