@@ -8,7 +8,6 @@ stages:
   - release
 
 variables:
-  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   UV_CACHE_DIR: "$CI_PROJECT_DIR/.cache/uv"
   PYIMAGE: "3.14"
 
@@ -45,12 +44,6 @@ variables:
   before_script:
     # Install dependencies
     - uv sync
-  cache:
-    key: devdependencies-${PYIMAGE}
-    paths:
-      - .cache/pip/
-      - .cache/uv/
-      - .venv/
 
 include:
   - component: gitlab.com/thelabnyc/thelab-ci-components/review@0.12.0
