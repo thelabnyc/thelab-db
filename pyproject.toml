@@ -12,7 +12,7 @@ dependencies = [
     "cryptography (>=51.0.1)",
     "django-stubs-ext (>=5.2.9,<7)",
     "pydantic (>=2.14.4,<3)",
-    "thelab-typing (>=1.0.2,<2.0.0)",
+    "thelab-typing (>=1.1.0,<2.0.0)",
 ]
 requires-python = ">=3.14"
 
